@@ -7,6 +7,7 @@ Calorie and Macro Meal Finder · Eric Braverman, Brayden Molinyawe, Christopher 
 | Version | Date | Change | Author |
 | --- | --- | --- | --- |
 | 0.1 | 2026-11-30 | Traces Requirements Document v0.1. Records Oct 27 review and later location clarification. | Christopher Farah (draft coordination; team review pending) |
+| 0.2 | 2026-11-30 | Assigned TC-001 through TC-043 in the Week 10 test plan; updated all matrix test references. | Christopher Farah (draft coordination) |
 
 Requirements baseline: [Requirements Document v0.1, 2026-11-30](Requirements_Document.md). Status describes design maturity; deployment and test results require separate evidence.
 
@@ -78,36 +79,36 @@ D1 models Restaurant, FoodItem, Meal, MealItem, ImportBatch, ImportRow and Catal
 
 | ID | Constraint | What it forces or rules out |
 | --- | --- | --- |
-| CON-01 | Economic | Use publicly available nutrition data and affordable hosting. A paid API cannot be a prerequisite for the planned demo. |
-| CON-02 | Security and privacy | Keep credentials in Keycloak and minimize profile data. Adding a location input requires a decision on collection and retention. |
-| CON-03 | Social interpretation | Distinguish complete meals from grocery servings and label results as calorie matches. Avoid an unsupported health claim. |
-| CON-04 | Data completeness | Use a known serving basis. An unavailable nutrient stays unknown; future macro ranking needs a missing-data rule. |
+| CON-01 | Economic | TC-040 |
+| CON-02 | Security and privacy | TC-041 |
+| CON-03 | Social interpretation | TC-042 |
+| CON-04 | Data completeness | TC-043 |
 
 <!-- page -->
 
 ## 6. Traceability matrix
 
-Mappings transcribe D2 §4 and D1 interfaces. REQ-09 adds the reported location change. The Week 10 test plan was unavailable; references below identify known acceptance criteria or verification activities pending formal TC IDs. Owners must verify the mappings before submission.
+Mappings transcribe D2 §4 and D1 interfaces. REQ-09 adds the reported location change. Case identifiers refer to the [Week 10 test plan](Test_Plan.md). Owners must verify the mappings before submission.
 
 | Req ID | Description | Design Component (D0/D1/D2) | Status | Test Case |
 | --- | --- | --- | --- | --- |
-| REQ-01 | return at most 20 active meals at or below a whole-number limit of 100–5,000 kcal, ordered by descending kcal then ascending ID. | C2 A1; C5 I10 snapshot | Designed | AC-01.1 |
-| REQ-02 | reject an invalid calorie limit before querying food records. | C1 form; C2 I5 validator | Designed | AC-01.4 |
-| REQ-03 | show each matched meal’s items, quantities, calories and serving sizes, including any rounding adjustment. | D1 MealItem; C1 details | Designed | AC-01.2 |
-| REQ-04 | return zero matches | C2 closestOption; C1 EMPTY | Designed | AC-01.3 |
-| REQ-05 | prefill a returning account’s explicitly saved calorie target after the next login. | C3 I6/I11 UserProfile | Designed | AC-01.5 |
-| REQ-06 | return a grocery item with calories per stated serving | C4 USDA adapter; C2 GROCERY | Designed | Serving conversion |
-| REQ-07 | preview additions, removals and changes before confirmation and recalculate every affected meal total on commit. | C4 A2; C5 ImportBatch/I12 | Designed | AC-03.1/03.2 |
-| REQ-08 | complete account deletion only after identity and saved profile removal, and deny subsequent use of that account. | C3 deletion job; E1 I9 | Designed | Deletion replay |
-| REQ-09 | include a meal in an area-scoped search only if its restaurant has a matched food location inside the selected search area. | C1 area input; C2 I5 location filter; location boundary proposed | Planned | Area fixture |
-| NFR-01 | render the seeded 700-kcal search results within 2 seconds of submission. | D0 timing budget; D1 A1 | Designed | AC-01.1 timing |
-| NFR-02 | deny every unauthenticated search with 401 and every authenticated non-maintainer import with 403. | D2 JWT/role gate; I5/I7 | Designed | 401/403 checks |
-| NFR-03 | expose all four result fields (name, type, kcal, serving size) to a screen reader and allow keyboard access to every search control. | D2 C1 accessible result list | Designed | US-04 walkthrough |
-| NFR-04 | commit zero live catalog changes | D1 A2 validation and transaction | Designed | AC-03.3 |
-| CON-01 | Economic | D0 hosting; C4 source adapters | Designed | Cost/source audit |
-| CON-02 | Security and privacy | D2 UserProfile; E1 identity | Designed | Profile and token inspection |
-| CON-03 | Social interpretation | D1 SearchResult; D2 C1 details | Designed | Label/serving inspection |
-| CON-04 | Data completeness | D1 USDA normalization; deferred US-06/07 | Designed | Missing/unit check |
+| REQ-01 | return at most 20 active meals at or below a whole-number limit of 100–5,000 kcal, ordered by descending kcal then ascending ID. | C2 A1; C5 I10 snapshot | Designed | TC-001, TC-002, TC-003 |
+| REQ-02 | reject an invalid calorie limit before querying food records. | C1 form; C2 I5 validator | Designed | TC-004, TC-005, TC-006 |
+| REQ-03 | show each matched meal’s items, quantities, calories and serving sizes, including any rounding adjustment. | D1 MealItem; C1 details | Designed | TC-007, TC-008, TC-009 |
+| REQ-04 | return zero matches | C2 closestOption; C1 EMPTY | Designed | TC-010, TC-011, TC-012 |
+| REQ-05 | prefill a returning account’s explicitly saved calorie target after the next login. | C3 I6/I11 UserProfile | Designed | TC-013, TC-014, TC-015 |
+| REQ-06 | return a grocery item with calories per stated serving | C4 USDA adapter; C2 GROCERY | Designed | TC-016, TC-017, TC-018 |
+| REQ-07 | preview additions, removals and changes before confirmation and recalculate every affected meal total on commit. | C4 A2; C5 ImportBatch/I12 | Designed | TC-019, TC-020, TC-021 |
+| REQ-08 | complete account deletion only after identity and saved profile removal, and deny subsequent use of that account. | C3 deletion job; E1 I9 | Designed | TC-022, TC-023, TC-024 |
+| REQ-09 | include a meal in an area-scoped search only if its restaurant has a matched food location inside the selected search area. | C1 area input; C2 I5 location filter; location boundary proposed | Planned | TC-025, TC-026, TC-027 |
+| NFR-01 | render the seeded 700-kcal search results within 2 seconds of submission. | D0 timing budget; D1 A1 | Designed | TC-028, TC-029, TC-030 |
+| NFR-02 | deny every unauthenticated search with 401 and every authenticated non-maintainer import with 403. | D2 JWT/role gate; I5/I7 | Designed | TC-031, TC-032, TC-033 |
+| NFR-03 | expose all four result fields (name, type, kcal, serving size) to a screen reader and allow keyboard access to every search control. | D2 C1 accessible result list | Designed | TC-034, TC-035, TC-036 |
+| NFR-04 | commit zero live catalog changes | D1 A2 validation and transaction | Designed | TC-037, TC-038, TC-039 |
+| CON-01 | Economic | D0 hosting; C4 source adapters | Designed | TC-040 |
+| CON-02 | Security and privacy | D2 UserProfile; E1 identity | Designed | TC-041 |
+| CON-03 | Social interpretation | D1 SearchResult; D2 C1 details | Designed | TC-042 |
+| CON-04 | Data completeness | D1 USDA normalization; deferred US-06/07 | Designed | TC-043 |
 
 <!-- page -->
 

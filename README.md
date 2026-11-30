@@ -10,6 +10,8 @@
 
 ## 3. Design
 
+[Test and validation plan](Test_Plan.md)
+
 [Requirements Document](Requirements_Document.md) · [Technical Specification](Technical_Specification.md)
 
 [D0 architecture](Design_Diagrams/D0_High_Level_Design.md) · [D1 detailed design](Design_Diagrams/D1_Detailed_Design.md) · [D2 detailed design](Design_Diagrams/D2_Detailed_Design.md)
@@ -45,3 +47,7 @@ Edit [the Assignment 8 plan](Planning/Assignment_8_Plan.md) directly. When task 
 - **code/**: application code.
 
 Ethics_Statement.md and Tasklist.md stay at the root as explicitly required by the assignment prompts. NOTICE.md supports the ethics statement. The output/ directory has been removed. Older PDFs retain historical source paths; use this README to find current files.
+
+## Appendix
+
+[Test and validation plan — cases, environment and completion gates](Test_Plan.md)
