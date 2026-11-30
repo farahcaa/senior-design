@@ -10,6 +10,8 @@
 
 ## 3. Design
 
+[Requirements Document](Requirements_Document.md) · [Technical Specification](Technical_Specification.md)
+
 [D0 architecture](Design_Diagrams/D0_High_Level_Design.md) · [D1 detailed design](Design_Diagrams/D1_Detailed_Design.md) · [D2 detailed design](Design_Diagrams/D2_Detailed_Design.md)
 
 ## 4. Planning and presentation
